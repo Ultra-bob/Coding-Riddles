@@ -8,21 +8,20 @@ columns = [0] * height
 for stroke in range(num_strokes):
     target, number = input("").split(" ")
 
+    number = int(number) - 1
+
     if target == "C":
-        for i in range(height):
-            print(i, int(number))
-            cells[i][int(number)-1] = not cells[i][int(number)-1]
-            print(cells)
+        columns[number] += 1
     else:
-        for i in range(width):
-            print(i, int(number))
-            cells[int(number)-1][i] = not cells[int(number)-1][i]
-            print(cells)
+        rows[number] += 1
+
+# print(rows)
+# print(columns)
 
 total = 0
-for row in cells:
-    for cell in row:
-        if cell:
+for i in range(width):
+    for j in range(height):
+        if (rows[i] + columns[j]) % 2 != 0:
             total += 1
 
 print(total)
