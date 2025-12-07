@@ -15,7 +15,7 @@ InputReader.get_lines_until_blank()
   first..last
 end)
 |> Enum.sort(&(&1.first < &2.first))
-|> Enum.reduce([1..1], fn range, acc ->
+|> Enum.reduce([1..1], fn range, acc -> # start with 1..1 in the accumulator to prevent match errors
   [head | tail] = acc
   # IO.inspect({range, head})
   if Range.disjoint?(head, range) do
